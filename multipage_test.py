@@ -160,7 +160,7 @@ def test_multipage_document(reference_pdf, processed_pdf, output_dir, config=Non
             all_results["avg_page_quality"] = sum(page_quality_scores) / len(page_quality_scores)
 
         print("Running page integrity analysis...")
-        page_integrity_results = comparator.page_integrity_comparison(True, ref_pages, proc_pages, output_dir)
+        page_integrity_results = comparator.page_integrity_comparison(True, ref_pages, proc_pages)
         all_results.update(page_integrity_results)
             
         print("Saving visualization files...")
@@ -174,7 +174,7 @@ def test_multipage_document(reference_pdf, processed_pdf, output_dir, config=Non
         if config["detailed_output"]:
             results_file = os.path.join(output_dir, "multipage_results.json")
             with open(results_file, 'w') as f:
-                json.dump(all_results, f, indent=4)
+                json.dump(all_results, f, indent=4, default=lambda o: o.item())
             print(f"Saved detailed results to {results_file}")
                 
         return all_results

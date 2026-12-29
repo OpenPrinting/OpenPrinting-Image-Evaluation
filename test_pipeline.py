@@ -48,7 +48,7 @@ results = comparator.run_all_comparisons()
 
 # Save results to JSON file
 with open('comparison_results.json', 'w') as f:
-    json.dump(results, f, indent=4)
+    json.dump(results, f, indent=4, default=lambda o: o.item())
 
 # Print key metrics
 print(f"Overall Quality Score: {results['overall_quality']:.4f}")
