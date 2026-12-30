@@ -3,10 +3,8 @@ import numpy as np
 from skimage.metrics import structural_similarity as ssim
 from skimage.metrics import peak_signal_noise_ratio as psnr
 from skimage.metrics import mean_squared_error
+from skimage.color import deltaE_ciede2000
 import matplotlib.pyplot as plt
-from colormath.color_objects import sRGBColor, LabColor
-from colormath.color_conversions import convert_color
-from colormath.color_diff import delta_e_cie2000
 import collections
 import os
 from scipy import ndimage
@@ -250,15 +248,9 @@ class ImageComparator:
             L2 = float(lab2[0]) * 100.0 / 255.0
             a2 = float(lab2[1]) - 128.0
             b2 = float(lab2[2]) - 128.0
-            color1 = LabColor(L1, a1, b1)
-            color2 = LabColor(L2, a2, b2)
             
-            try:
-                delta_e = delta_e_cie2000(color1, color2)
-                delta_e_sum += delta_e
-                count += 1
-            except Exception:
-                pass
+            delta_e_sum += float(deltaE_ciede2000([L1, a1, b1], [L2, a2, b2]))
+            count += 1
         
         avg_delta_e = delta_e_sum / count if count > 0 else float('inf')
         

@@ -7,7 +7,6 @@ opencv-python
 scikit-image
 pytesseract
 pandas
-colormath
 matplotlib
 diffoscope
 PyMuPDF
