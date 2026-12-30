@@ -88,7 +88,7 @@ def run_single_page_tests(test_dir="test_documents", results_dir="test_results")
             # Save individual results to JSON
             results_json = os.path.join(results_dir, f"{base_name}_results.json")
             with open(results_json, 'w') as f:
-                json.dump(results, f, indent=4)
+                json.dump(results, f, indent=4, default=lambda o: o.item())
             
             # Extract text if the test document contains text
             if "text" in base_name or "mixed" in base_name or "complex" in base_name:
@@ -105,7 +105,7 @@ def run_single_page_tests(test_dir="test_documents", results_dir="test_results")
                 results["text_similarity"] = text_similarity
                 
                 with open(results_json, 'w') as f:
-                    json.dump(results, f, indent=4)
+                    json.dump(results, f, indent=4, default=lambda o: o.item())
             else:
                 text_similarity = None
             

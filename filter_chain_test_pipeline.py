@@ -826,7 +826,7 @@ class FilterChainTestPipeline:
         for mode_results in self.results.values():
             for image_result in mode_results['image_results'].values():
                 total_tests += 1
-                if image_result['status'] == 'success':
+                if image_result['status'] == 'completed':
                     successful_tests += 1
                     
         return {
